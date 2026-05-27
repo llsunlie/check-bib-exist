@@ -20,6 +20,17 @@ python check_bib.py <bib文件路径> -o <输出json路径>
 python check_bib.py ref.bib -o results.json
 ```
 
+## 触发 CAPTCHA 怎么办
+
+如果 Google Scholar 触发反爬验证，脚本会记录当前进度并停止。
+
+1. 在**同一网络**的浏览器打开 https://scholar.google.com 完成人机验证
+2. 重新运行相同命令，脚本会自动从断点继续（已查询完的不会重复）
+
+```bash
+python check_bib.py ref.bib -o results.json
+```
+
 ## 断点续跑
 
 如果查询中途中断（网络问题、CAPTCHA 等），直接重新运行相同命令即可。已成功查询（`found` 或 `not_found`）的条目会自动跳过，从断点继续。
